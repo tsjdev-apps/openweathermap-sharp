@@ -1,6 +1,3 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
 name: .NET Build and Test
 
 on:
@@ -9,32 +6,35 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v3
-      with:
-        dotnet-version: 9.0.x
-        
-    - name: Restore dependencies
-      run: dotnet restore
-      
-    - name: Build
-      run: dotnet build --no-restore
-      
-    - name: replace
-      uses: Nambers/ReplaceStringInFile@v1.3
-      with:
-        path: ${{ github.workspace }}/tests/OpenWeatherMapSharp.UnitTests/OpenWeatherMapServiceTests.cs
-        oldString: OWMAPIKEY
-        newString: ${{ secrets.OPENWEATHERMAPAPIKEY }}
-        showFileContent: false
-        
-    - name: Test
-      run: dotnet test --verbosity normal
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        run: dotnet restore OpenWeatherMapSharp.slnx
+
+      - name: Build
+        run: dotnet build OpenWeatherMapSharp.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test OpenWeatherMapSharp.slnx --configuration Release --no-build --no-restore --verbosity normal --collect:"XPlat Code Coverage" --results-directory artifacts/test-results --logger "trx;LogFileName=tests.trx"
+
+      - name: Upload test results and coverage
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-and-coverage
+          path: artifacts/test-results/
+          if-no-files-found: warn
+          retention-days: 14
