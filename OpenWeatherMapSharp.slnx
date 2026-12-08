@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenWeatherMapSharp/OpenWeatherMapSharp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenWeatherMapSharp.UnitTests/OpenWeatherMapSharp.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/OpenWeatherMapSharp.Console/OpenWeatherMapSharp.Console.csproj" />
+  </Folder>
+</Solution>

@@ -1,19 +1,27 @@
-﻿using OpenWeatherMapSharp.Models;
-using OpenWeatherMapSharp.Models.Enums;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using OpenWeatherMapSharp.Models;
+using OpenWeatherMapSharp.Models.Enums;
 
 namespace OpenWeatherMapSharp
 {
     /// <summary>
     /// Defines the contract for communicating with the OpenWeatherMap API.
     /// </summary>
+    /// <remarks>
+    /// Version 5 rejects null or blank request text, undefined language/unit values,
+    /// nonpositive city IDs, nonfinite or out-of-range coordinates, and geocoding
+    /// limits outside one through five using argument exceptions before sending HTTP.
+    /// History requires explicit UTC dates, a start on or after November 27, 2020,
+    /// and an end strictly after the start. Use ICancellableOpenWeatherMapService
+    /// when a request must support caller cancellation; this original contract is retained.
+    /// </remarks>
     public interface IOpenWeatherMapService
     {
         /// <summary>
-        /// Gets forecast data for a location based 
-        /// on its geographic coordinates.
+        /// Gets the five-day weather forecast in three-hour intervals for a location
+        /// specified by geographic coordinates, using the free Forecast API.
         /// </summary>
         /// <param name="latitude">Latitude of the location.</param>
         /// <param name="longitude">Longitude of the location.</param>
@@ -95,8 +103,8 @@ namespace OpenWeatherMapSharp
         /// <summary>
         /// Gets a list of matching locations for a given query string.
         /// </summary>
-        /// <param name="query">The location name or part of it to search for.</param>
-        /// <param name="limit">The maximum number of results to return (default: 5).</param>
+        /// <param name="query">City name, optionally followed by US state and ISO country codes, separated by commas.</param>
+        /// <param name="limit">The maximum number of results requested (1 through 5; default: 5).</param>
         /// <returns>A response with a list of matching <see cref="GeocodeInfo"/> objects.</returns>
         Task<OpenWeatherMapServiceResponse<List<GeocodeInfo>>> GetLocationByNameAsync(
             string query,
@@ -105,7 +113,7 @@ namespace OpenWeatherMapSharp
         /// <summary>
         /// Gets geolocation information based on a ZIP or postal code.
         /// </summary>
-        /// <param name="zipCode">The ZIP/postal code to search for.</param>
+        /// <param name="zipCode">ZIP/postal code and ISO country code separated by a comma, for example "75172,DE".</param>
         /// <returns>A response containing a <see cref="GeocodeZipInfo"/> object.</returns>
         Task<OpenWeatherMapServiceResponse<GeocodeZipInfo>> GetLocationByZipAsync(
             string zipCode);
@@ -115,7 +123,7 @@ namespace OpenWeatherMapSharp
         /// </summary>
         /// <param name="latitude">Latitude of the location.</param>
         /// <param name="longitude">Longitude of the location.</param>
-        /// <param name="limit">The maximum number of results to return (default: 5).</param>
+        /// <param name="limit">The maximum number of results requested (up to 5; default: 5).</param>
         /// <returns>A response with a list of <see cref="GeocodeInfo"/> objects.</returns>
         Task<OpenWeatherMapServiceResponse<List<GeocodeInfo>>> GetLocationByLatLonAsync(
             double latitude,
@@ -133,7 +141,7 @@ namespace OpenWeatherMapSharp
             double longitude);
 
         /// <summary>
-        /// Retrieves forecasted air pollution data for the coming days for a specific location.
+        /// Retrieves a four-day air pollution forecast with hourly granularity for a specific location.
         /// </summary>
         /// <param name="latitude">Latitude of the location.</param>
         /// <param name="longitude">Longitude of the location.</param>
@@ -147,7 +155,7 @@ namespace OpenWeatherMapSharp
         /// </summary>
         /// <param name="latitude">Latitude of the location.</param>
         /// <param name="longitude">Longitude of the location.</param>
-        /// <param name="start">Start of the time range (UTC).</param>
+        /// <param name="start">Start of the time range (UTC), on or after November 27, 2020.</param>
         /// <param name="end">End of the time range (UTC).</param>
         /// <returns>Historical air pollution data wrapped in a service response.</returns>
         Task<OpenWeatherMapServiceResponse<AirPollutionRoot>> GetAirPollutionHistoryAsync(
