@@ -6,6 +6,11 @@ namespace OpenWeatherMapSharp.Models
     /// Represents the geographic coordinates 
     /// of a location.
     /// </summary>
+    /// <remarks>
+    /// Maps named "lat" and "lon" fields in weather, forecast-city, and air-pollution
+    /// responses. Latitude is measured north or south of the equator and longitude
+    /// east or west of Greenwich; both use signed decimal degrees.
+    /// </remarks>
     public class Coordinates
     {
         /// <summary>

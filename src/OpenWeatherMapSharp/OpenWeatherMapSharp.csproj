@@ -1,33 +1,40 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>netstandard2.0</TargetFramework>
-		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<Title>OpenWeatherMapSharp</Title>
-		<Version>4.2.0</Version>
-		<Authors>Thomas Sebastian Jensen</Authors>
-		<Company>tsjdev-apps.de</Company>
-		<Description>An unofficial .NET API wrapper for OpenWeatherMap.org</Description>
-		<Copyright>© Thomas Sebastian Jensen | 2017-2025</Copyright>
-		<PackageProjectUrl>https://github.com/tsjdev-apps/openweathermap-sharp</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/tsjdev-apps/openweathermap-sharp</RepositoryUrl>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<PackageIcon>icon.png</PackageIcon>
-		<PackageTags>OpenWeatherMap; Api; Mock; Wrapper; free; Weather</PackageTags>
-		<PackageReleaseNotes>
-			- Fix typos in Pollution API
-		</PackageReleaseNotes>
-		<NeutralLanguage>en</NeutralLanguage>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-	</PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>8.0</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);nullable;CS1570;CS1591</WarningsAsErrors>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>OpenWeatherMapSharp</Title>
+    <Version>5.0.0</Version>
+    <Authors>Thomas Sebastian Jensen</Authors>
+    <Company>tsjdev-apps.de</Company>
+    <Description>An unofficial .NET API wrapper for OpenWeatherMap.org</Description>
+    <Copyright>© Thomas Sebastian Jensen | 2017-2026</Copyright>
+    <PackageProjectUrl>https://github.com/tsjdev-apps/openweathermap-sharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tsjdev-apps/openweathermap-sharp</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageTags>OpenWeatherMap; Api; Mock; Wrapper; free; Weather</PackageTags>
+    <PackageReleaseNotes>
+      - Align free API models, encode request parameters, and support caller-owned HttpClient instances.
+      - Modernize build configuration and replace live API tests with an in-memory mock service.
+      - Breaking: annotate absent response values as nullable and reject invalid request arguments locally.
+      - Add cancellation-aware overloads while retaining existing service entry points.
+    </PackageReleaseNotes>
+    <NeutralLanguage>en</NeutralLanguage>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<None Include="icon.png" Pack="true" PackagePath="" />
-		<None Include="README.md" Pack="true" PackagePath="" />
-	</ItemGroup>
+  <ItemGroup>
+    <None Include="icon.png" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
 
-	<ItemGroup>
-		<PackageReference Include="System.Text.Json" Version="10.0.0" />
-	</ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
 
 </Project>

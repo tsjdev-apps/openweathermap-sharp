@@ -6,6 +6,11 @@ namespace OpenWeatherMapSharp.Models
     /// Represents the concentration values 
     /// of various air pollutants (in μg/m³).
     /// </summary>
+    /// <remarks>
+    /// The same concentration fields are used by current, forecast, and historical
+    /// Air Pollution API responses. Units do not change with weather unit preferences;
+    /// PM2.5 and PM10 distinguish particles by aerodynamic diameter in micrometers.
+    /// </remarks>
     public class AirPollutionComponents
     {
         /// <summary>

@@ -1,6 +1,6 @@
-﻿using OpenWeatherMapSharp.Utils;
-using System;
+﻿using System;
 using System.Text.Json.Serialization;
+using OpenWeatherMapSharp.Utils;
 
 namespace OpenWeatherMapSharp.Models
 {
@@ -8,19 +8,24 @@ namespace OpenWeatherMapSharp.Models
     /// Represents a single entry of air quality data, 
     /// including AQI, components, and timestamp.
     /// </summary>
+    /// <remarks>
+    /// The timestamp describes a current measurement, forecast hour, or historical
+    /// measurement depending on the endpoint. Pollutant concentrations always use
+    /// micrograms per cubic meter and the AQI uses OpenWeather's five-level scale.
+    /// </remarks>
     public class AirPollutionEntry
     {
         /// <summary>
         /// Main air quality index (AQI).
         /// </summary>
         [JsonPropertyName("main")]
-        public AirPollutionIndex AQI { get; set; }
+        public AirPollutionIndex? AQI { get; set; }
 
         /// <summary>
         /// Concentrations of individual air components.
         /// </summary>
         [JsonPropertyName("components")]
-        public AirPollutionComponents Components { get; set; }
+        public AirPollutionComponents? Components { get; set; }
 
         /// <summary>
         /// Timestamp of the measurement (Unix time in seconds).

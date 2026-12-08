@@ -7,6 +7,11 @@ namespace OpenWeatherMapSharp.Models
     /// returned from a ZIP/postal code 
     /// geocoding request.
     /// </summary>
+    /// <remarks>
+    /// Unlike direct and reverse geocoding, the ZIP endpoint returns one object
+    /// rather than an array. Coordinates identify the postal area's centroid.
+    /// Supply the country code with the postal code to avoid ambiguous lookups.
+    /// </remarks>
     public class GeocodeZipInfo
     {
         /// <summary>
@@ -14,13 +19,13 @@ namespace OpenWeatherMapSharp.Models
         /// in the API request.
         /// </summary>
         [JsonPropertyName("zip")]
-        public string ZipCode { get; set; }
+        public string? ZipCode { get; set; }
 
         /// <summary>
         /// The name of the found area or locality.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// Latitude of the found location in 
@@ -41,6 +46,6 @@ namespace OpenWeatherMapSharp.Models
         /// (ISO 3166 format, e.g., "US", "DE").
         /// </summary>
         [JsonPropertyName("country")]
-        public string Country { get; set; }
+        public string? Country { get; set; }
     }
 }

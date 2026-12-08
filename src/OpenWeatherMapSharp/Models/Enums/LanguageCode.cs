@@ -84,7 +84,7 @@
         /// <summary>Kurdish</summary>
         KU,
 
-        /// <summary>Latin</summary>
+        /// <summary>Latvian (OpenWeather uses "la" rather than the ISO code "lv").</summary>
         LA,
 
         /// <summary>Lithuanian</summary>
@@ -114,7 +114,7 @@
         /// <summary>Russian</summary>
         RU,
 
-        /// <summary>Northern Sami</summary>
+        /// <summary>Swedish (OpenWeather alias for "sv").</summary>
         SE,
 
         /// <summary>Slovak</summary>
@@ -123,7 +123,7 @@
         /// <summary>Slovenian</summary>
         SL,
 
-        /// <summary>Spanish (note: 'SP' used instead of ISO 'ES')</summary>
+        /// <summary>Spanish (OpenWeather supports "sp" as well as "es").</summary>
         SP,
 
         /// <summary>Albanian</summary>
@@ -157,6 +157,9 @@
         ZH_TW,
 
         /// <summary>Zulu</summary>
-        ZU
+        ZU,
+
+        /// <summary>Spanish (alias for "sp" supported by OpenWeather).</summary>
+        ES
     }
 }
